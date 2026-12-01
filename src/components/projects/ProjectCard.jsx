@@ -3,6 +3,7 @@ import { ArrowRight, Medal } from 'lucide-react'
 import { useLanguage } from '../../i18n/LanguageContext'
 import ProjectCover from './ProjectCover'
 import StatusBadge from '../ui/StatusBadge'
+import ClaudeIcon from '../ui/ClaudeIcon'
 import { TechList } from '../ui/TechChip'
 
 export default function ProjectCard({ project, index }) {
@@ -10,6 +11,7 @@ export default function ProjectCard({ project, index }) {
   const content = project.content[lang]
   const name = content.cardTitle ?? content.title
   const titleId = `project-${project.slug}-title`
+  const claudeBadge = project.badges.find((b) => b.startsWith('claude')) // sello con el logo de Claude
 
   return (
     <article
@@ -27,6 +29,14 @@ export default function ProjectCard({ project, index }) {
             className="absolute left-3 top-3 flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#F6E3A1] via-[#E2B93B] to-[#B8860B] text-[#4A3500] shadow-lift ring-2 ring-white/90 sm:left-4 sm:top-4 sm:h-12 sm:w-12"
           >
             <Medal className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
+          </span>
+        )}
+        {claudeBadge && (
+          <span
+            title={t(`badges.${claudeBadge}`)}
+            className="absolute left-3 top-3 flex h-11 w-11 items-center justify-center rounded-full bg-[#D97757] text-white shadow-lift ring-2 ring-white/90 sm:left-4 sm:top-4 sm:h-12 sm:w-12"
+          >
+            <ClaudeIcon className="h-6 w-6" />
           </span>
         )}
       </ProjectCover>

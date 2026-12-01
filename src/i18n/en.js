@@ -77,6 +77,8 @@ const en = {
   badges: {
     inProgress: 'In progress',
     deployed: 'Deployed',
+    claude: 'Built with Claude Fable 5.2',
+    claudeOpus: 'Built with Claude Opus 5.5',
     award: 'UCM FDI Talent Award winner',
     completed: 'Completed',
   },

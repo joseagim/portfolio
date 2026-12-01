@@ -1,9 +1,9 @@
-import { Container, Cpu, Database, MonitorSmartphone, Server, Smartphone } from 'lucide-react'
+import { AudioLines, Container, Cpu, Database, Headphones, MonitorSmartphone, Server, Smartphone } from 'lucide-react'
 import { useLanguage } from '../../i18n/LanguageContext'
 
 // Diagramas de arquitectura hechos solo con HTML/CSS/SVG (sin imágenes externas).
 // Se eligen desde src/data/projects.js con el campo `diagram` del bloque 'architecture':
-//   'chess' → arquitectura prevista del TFG · 'train' → TrainTracker · 'smartcook' → SmartCook
+//   'chess' → arquitectura prevista del TFG · 'train' → TrainTracker · 'smartcook' → SmartCook · 'busmap' → Mapa de buses · 'guesssong' → Guess Song
 
 const L = {
   client: { es: 'Cliente', en: 'Client' },
@@ -207,7 +207,96 @@ function SmartcookDiagram({ title, caption }) {
   )
 }
 
-const DIAGRAMS = { chess: ChessDiagram, train: TrainDiagram, smartcook: SmartcookDiagram }
+// ── Mapa de buses: GTFS → script de Python → JSON estáticos → navegador ──
+const BUS = {
+  source: { es: 'Datos abiertos', en: 'Open data' },
+  script: { es: 'Script de preprocesado', en: 'Preprocessing script' },
+  stdlib: { es: 'solo librería estándar', en: 'standard library only' },
+  files: { es: 'JSON estáticos', en: 'Static JSON' },
+  browser: { es: 'Navegador', en: 'Browser' },
+  process: { es: 'procesa', en: 'processes' },
+  generate: { es: 'genera', en: 'generates' },
+  load: { es: 'carga bajo demanda', en: 'loads on demand' },
+  routing: { es: 'rutas con RAPTOR', en: 'RAPTOR routing' },
+}
+
+function BusmapDiagram({ title, caption }) {
+  const { pick } = useLanguage()
+  const node = 'mx-auto w-full max-w-sm'
+
+  return (
+    <Frame title={title} caption={caption}>
+      <Node icon={Database} title={pick(BUS.source)} className={node}>
+        GTFS (EMT · CRTM) · OpenStreetMap
+      </Node>
+      <VLine label={pick(BUS.process)} />
+      <Node icon={Server} title={pick(BUS.script)} badge="Python" className={node}>
+        {pick(BUS.stdlib)}
+      </Node>
+      <VLine label={pick(BUS.generate)} />
+      <Node icon={Container} title={pick(BUS.files)} badge="GitHub Pages" className={node}>
+        index · stops · lines · routing
+      </Node>
+      <VLine label={pick(BUS.load)} />
+      <Node icon={MonitorSmartphone} title={pick(BUS.browser)} className={node}>
+        <span className="block">JavaScript · Leaflet</span>
+        <span className="block">{pick(BUS.routing)}</span>
+      </Node>
+    </Frame>
+  )
+}
+
+// ── Guess Song: navegador + interfaz AudioEngine + dos motores de audio ──
+const GS = {
+  app: { es: 'Navegador (sin servidor)', en: 'Browser (no server)' },
+  data: { es: 'IndexedDB: listas, récords y partidas', en: 'IndexedDB: lists, records and games' },
+  iface: { es: 'interfaz AudioEngine', en: 'AudioEngine interface' },
+  spotify: { es: 'Motor Spotify', en: 'Spotify engine' },
+  spotifyLine1: { es: 'Reproductor web · login PKCE', en: 'Web player · PKCE login' },
+  spotifyLine2: { es: 'La intro real de la canción', en: 'The song’s real intro' },
+  deezer: { es: 'Motor Deezer', en: 'Deezer engine' },
+  deezerLine1: { es: 'API pública · Web Audio', en: 'Public API · Web Audio' },
+  deezerLine2: { es: 'Fragmentos exactos, vía proxy', en: 'Exact fragments, via proxy' },
+}
+
+function GuessSongDiagram({ title, caption }) {
+  const { pick } = useLanguage()
+
+  return (
+    <Frame title={title} caption={caption}>
+      <Node icon={MonitorSmartphone} title={pick(GS.app)} className="mx-auto w-full max-w-sm">
+        <span className="block">React · TypeScript · Zustand</span>
+        <span className="block">{pick(GS.data)}</span>
+      </Node>
+
+      <VLine label={pick(GS.iface)} />
+
+      <svg viewBox="0 0 100 24" preserveAspectRatio="none" className="hidden h-6 w-full text-navy-300 sm:block dark:text-navy-600" aria-hidden="true">
+        <path d="M50 0 V12 M25 12 H75 M25 12 V24 M75 12 V24" fill="none" stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+      </svg>
+      <span className="mx-auto block h-4 w-px bg-navy-300 sm:hidden dark:bg-navy-600" aria-hidden="true" />
+
+      <div className="grid gap-3 sm:grid-cols-2 sm:gap-5">
+        <Node icon={Headphones} title={pick(GS.spotify)} badge="Premium">
+          <span className="block">{pick(GS.spotifyLine1)}</span>
+          <span className="block">{pick(GS.spotifyLine2)}</span>
+        </Node>
+        <Node icon={AudioLines} title={pick(GS.deezer)}>
+          <span className="block">{pick(GS.deezerLine1)}</span>
+          <span className="block">{pick(GS.deezerLine2)}</span>
+        </Node>
+      </div>
+    </Frame>
+  )
+}
+
+const DIAGRAMS = {
+  chess: ChessDiagram,
+  train: TrainDiagram,
+  smartcook: SmartcookDiagram,
+  busmap: BusmapDiagram,
+  guesssong: GuessSongDiagram,
+}
 
 export default function ArchitectureDiagram({ variant = 'chess', ...props }) {
   const Diagram = DIAGRAMS[variant]

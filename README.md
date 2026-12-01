@@ -16,7 +16,7 @@ Personal website to showcase my profile and projects.
 - **Contact:** email with a copy button, LinkedIn, GitHub, location and a message form.
 
 ### Project pages
-TFG (chess platform), TrainTracker, SmartCook and Band Souls, each with:
+TFG (chess platform), TrainTracker, Madrid Bus Map, Guess Song, SmartCook and Band Souls, each with:
 - Screenshot carousel with a full-size viewer.
 - Overview, personal contribution, highlights and a details sidebar.
 - Links to the repository and live demo when available.

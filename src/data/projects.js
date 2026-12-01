@@ -14,7 +14,7 @@
  *  - `learned`: "Qué aprendí". Si el array está vacío, la sección no se muestra.
  * ─────────────────────────────────────────────────────────────────────────────
  */
-import { ChefHat, Crown, Guitar, TrainFront } from 'lucide-react'
+import { BusFront, ChefHat, Crown, Guitar, Headphones, TrainFront } from 'lucide-react'
 
 export const projects = [
   // ───────────────────────────────────────────────────────────── 1. TFG
@@ -375,7 +375,422 @@ export const projects = [
     },
   },
 
-  // ───────────────────────────────────────────────────────────── 3. SmartCook
+  // ───────────────────────────────────────────────────────────── 3. Mapa de buses de Madrid
+  {
+    slug: 'mapa-buses-madrid',
+    kind: 'personal',
+    status: 'completed',
+    badges: ['claude', 'deployed'], // 'claude' añade la etiqueta y el sello con el logo sobre la portada
+    icon: BusFront,
+    stack: ['JavaScript', 'Leaflet', 'OpenStreetMap', 'Python', 'HTML', 'CSS', 'GitHub Pages', 'Claude'],
+    cover: '/projects/mapa-buses-madrid/cover.webp',
+    galleryVariant: 'mixed', // capturas de escritorio y de móvil mezcladas
+    gallery: [
+      { src: '/projects/mapa-buses-madrid/1.webp', alt: { es: 'Cuatro líneas de EMT e interurbanos pintadas sobre el mapa', en: 'Four city and intercity lines drawn on the map' } },
+      { src: '/projects/mapa-buses-madrid/2.webp', alt: { es: 'Ruta entre dos direcciones con tres alternativas', en: 'Route between two addresses with three options' } },
+      { src: '/projects/mapa-buses-madrid/3.webp', alt: { es: 'Paradas y líneas a menos de 100 m de Plaza de Castilla', en: 'Stops and lines within 100 m of Plaza de Castilla' } },
+      // TODO: añadir la captura desde el móvil
+    ],
+    links: {
+      repos: [{ label: 'repo', url: 'https://github.com/joseagim/mapa-buses-madrid' }],
+      demo: { label: 'demo', url: 'https://joseagim.github.io/mapa-buses-madrid/#m=13/40.4168/-3.7038' },
+      apk: null,
+    },
+    content: {
+      es: {
+        title: 'Mapa de buses de Madrid',
+        context: 'Proyecto personal para probar Claude Fable 5.2',
+        team: 'Individual, desarrollado con Claude Fable 5.2',
+        tagline:
+          'Mapa interactivo de los autobuses de Madrid con buscador de rutas y paradas cercanas. Un proyecto personal hecho para probar Claude Fable 5.2.',
+        summary: [
+          'El plano del metro de Madrid se sigue muy bien: hay pocas líneas y cada una tiene su color. Con los autobuses no pasa lo mismo. Solo la EMT tiene unas 200 líneas, y a eso hay que sumar los interurbanos y los urbanos de cada municipio. ¿Ves pasar el 73 y no sabes qué recorrido hace? Esta web lo resuelve con un mapa interactivo para pintar líneas, calcular rutas y ver qué autobuses pasan cerca.',
+          'Es un proyecto personal que hice para probar Claude Fable 5.2, el modelo de Anthropic, usando Claude Code. Está publicado en GitHub Pages y cualquiera puede usarlo.',
+        ],
+        contribution: [
+          'La idea fue mía. Antes de implementar nada diseñamos bien la aplicación junto con Claude, y después Claude Fable 5.2 hizo el resto: el procesado de los datos, la web, las pruebas y la corrección de fallos.',
+        ],
+        contributionList: [
+          'La idea y el problema que debía resolver.',
+          'El diseño de la aplicación antes de implementarla, junto con Claude.',
+          'La revisión del resultado y la decisión de qué publicar.',
+          'Pruebas en la calle en casos reales, donde funciona bien.',
+        ],
+        blocks: [
+          {
+            type: 'featureGroups',
+            title: 'Funcionalidades',
+            groups: [
+              {
+                name: 'Líneas',
+                items: [
+                  { title: 'Pintar líneas', text: 'Marca las que quieras y se dibujan por sus calles reales, cada una con su color: ida, vuelta o ambas.' },
+                  { title: 'Desde una parada', text: 'Elige una parada, mira qué líneas pasan y píntalas en el mapa.' },
+                  { title: 'Transbordos', text: 'Con varias líneas marcadas se resaltan las paradas donde se puede cambiar de una a otra.' },
+                ],
+              },
+              {
+                name: 'Ruta',
+                items: [
+                  { title: 'Origen y destino libres', text: 'Una parada, una dirección o lugar, tu ubicación o un punto del mapa.' },
+                  { title: 'Las 3 mejores opciones', text: 'Qué buses coger, dónde subir y bajar, cuándo hacer transbordo y el tiempo total.' },
+                  { title: 'Ir andando', text: 'Si compensa ir a pie, también lo ofrece.' },
+                ],
+              },
+              {
+                name: 'Cerca',
+                items: [
+                  { title: 'Un punto y un radio', text: 'Toca cualquier punto y elige un radio de hasta 1 km.' },
+                  { title: 'Líneas que pasan', text: 'Muestra las paradas del radio y todas sus líneas, para pintarlas una a una o todas a la vez.' },
+                ],
+              },
+            ],
+          },
+          {
+            type: 'phases',
+            title: 'Cómo se usa',
+            items: [
+              { title: 'Elige las redes', text: 'En el selector «Redes» decides si ver la EMT, los interurbanos y los urbanos de otros municipios.' },
+              { title: 'Pinta líneas', text: 'En «Líneas», busca por número, nombre o municipio y márcalas para verlas en el mapa.' },
+              { title: 'Calcula una ruta', text: 'En «Ruta», indica origen, destino y hora de salida, y compara las alternativas.' },
+              { title: 'Mira qué hay cerca', text: 'En «Cerca», toca un punto del mapa y ajusta el radio.' },
+            ],
+          },
+          {
+            type: 'text',
+            title: 'Algoritmo de rutas',
+            paragraphs: [
+              'Las rutas se calculan con RAPTOR, un algoritmo para transporte público que trabaja por rondas: en la ronda k obtiene la llegada más temprana a cada parada usando como mucho k autobuses. Todo ocurre en el navegador, sin servidor, y con las tres redes (12.800 paradas y 2.600 recorridos) una consulta tarda entre 10 y 300 ms.',
+              'Para ofrecer alternativas que sean distintas de verdad, se repite la búsqueda vetando las líneas de la mejor ruta y se eligen las de menor coste, que tiene en cuenta el tiempo, los transbordos y lo que hay que andar. En los interurbanos usa el horario oficial y en la EMT estima la espera a partir de la frecuencia.',
+            ],
+          },
+          {
+            type: 'architecture',
+            diagram: 'busmap',
+            title: 'Arquitectura',
+            caption:
+              'Una web estática sin servidor: un script de Python convierte los GTFS oficiales en ficheros JSON pequeños, que el navegador descarga solo cuando los necesita.',
+          },
+          {
+            type: 'note',
+            text: 'Web no oficial, sin relación con la EMT ni con el CRTM. Datos: Powered by EMT de Madrid y Powered by CRTM (GTFS oficiales). Mapa y recorridos reconstruidos: © colaboradores de OpenStreetMap.',
+            link: { label: 'Créditos y licencias', url: 'https://github.com/joseagim/mapa-buses-madrid#datos-créditos-y-licencias' },
+          },
+        ],
+        highlights: [
+          'EMT, interurbanos y urbanos de otros municipios en un mismo mapa.',
+          'Buscador de rutas con RAPTOR ejecutado íntegramente en el navegador.',
+          'GTFS oficiales procesados con Python y servidos por partes: se puede usar con unos 90 KB iniciales.',
+          'Recorridos que faltaban en los datos oficiales reconstruidos con OpenStreetMap.',
+          'Enlaces compartibles y diseño adaptado a móvil.',
+          'Probada en la calle en casos reales.',
+          'Desarrollada para probar Claude Fable 5.2.',
+        ],
+        learned: [],
+      },
+      en: {
+        title: 'Madrid Bus Map',
+        context: 'Personal project to try out Claude Fable 5.2',
+        team: 'Solo project, built with Claude Fable 5.2',
+        tagline:
+          'Interactive map of Madrid’s buses with a route planner and nearby stops. A personal project built to try out Claude Fable 5.2.',
+        summary: [
+          'Madrid’s metro map is easy to follow: there are few lines and each has its own colour. Buses are another story. The city operator (EMT) alone runs around 200 lines, and on top of that there are intercity buses and each town’s own services. Ever seen the 73 go by without knowing where it goes? This website solves that with an interactive map to draw lines, plan routes and see which buses stop nearby.',
+          'It’s a personal project I built to try out Claude Fable 5.2, Anthropic’s model, using Claude Code. It’s published on GitHub Pages and anyone can use it.',
+        ],
+        contribution: [
+          'The idea was mine. Before implementing anything we designed the application thoroughly together with Claude, and then Claude Fable 5.2 did the rest: data processing, the website, testing and bug fixing.',
+        ],
+        contributionList: [
+          'The idea and the problem it had to solve.',
+          'Designing the application with Claude before implementation.',
+          'Reviewing the result and deciding what to publish.',
+          'Testing it out on the street in real situations, where it works well.',
+        ],
+        blocks: [
+          {
+            type: 'featureGroups',
+            title: 'Features',
+            groups: [
+              {
+                name: 'Lines',
+                items: [
+                  { title: 'Draw lines', text: 'Pick any lines and they are drawn along their real streets, each in its own colour: outbound, return or both.' },
+                  { title: 'From a stop', text: 'Choose a stop, see which lines serve it and draw them on the map.' },
+                  { title: 'Transfers', text: 'With several lines selected, the stops where you can switch between them are highlighted.' },
+                ],
+              },
+              {
+                name: 'Route',
+                items: [
+                  { title: 'Any origin and destination', text: 'A stop, an address or place, your location or a point on the map.' },
+                  { title: 'The 3 best options', text: 'Which buses to take, where to get on and off, when to transfer and the total time.' },
+                  { title: 'Walking', text: 'If walking is worth it, it offers that too.' },
+                ],
+              },
+              {
+                name: 'Nearby',
+                items: [
+                  { title: 'A point and a radius', text: 'Tap anywhere and choose a radius of up to 1 km.' },
+                  { title: 'Lines passing by', text: 'Shows the stops inside the radius and all their lines, to draw one by one or all at once.' },
+                ],
+              },
+            ],
+          },
+          {
+            type: 'phases',
+            title: 'How to use it',
+            items: [
+              { title: 'Choose networks', text: 'The network selector sets whether to show EMT, intercity and other towns’ buses.' },
+              { title: 'Draw lines', text: 'Under “Líneas”, search by number, name or town and select lines to see them on the map.' },
+              { title: 'Plan a route', text: 'Under “Ruta”, set origin, destination and departure time, then compare the options.' },
+              { title: 'See what’s nearby', text: 'Under “Cerca”, tap a point on the map and adjust the radius.' },
+            ],
+          },
+          {
+            type: 'text',
+            title: 'Routing algorithm',
+            paragraphs: [
+              'Routes are computed with RAPTOR, a public transport algorithm that works in rounds: in round k it finds the earliest arrival at every stop using at most k buses. Everything runs in the browser, with no server, and across the three networks (12,800 stops and 2,600 route patterns) a query takes between 10 and 300 ms.',
+              'To offer genuinely different alternatives, the search is repeated while excluding the lines of the best route, and the lowest-cost options are kept, weighing time, transfers and walking. Intercity buses use the official timetable, while EMT waiting times are estimated from service frequency.',
+            ],
+          },
+          {
+            type: 'architecture',
+            diagram: 'busmap',
+            title: 'Architecture',
+            caption:
+              'A static website with no server: a Python script turns the official GTFS feeds into small JSON files that the browser downloads only when needed.',
+          },
+          {
+            type: 'note',
+            text: 'Unofficial website, not affiliated with EMT or CRTM. Data: Powered by EMT de Madrid and Powered by CRTM (official GTFS feeds). Map and rebuilt routes: © OpenStreetMap contributors. The app’s interface is in Spanish.',
+            link: { label: 'Credits and licences', url: 'https://github.com/joseagim/mapa-buses-madrid#datos-créditos-y-licencias' },
+          },
+        ],
+        highlights: [
+          'EMT, intercity and other towns’ buses on a single map.',
+          'RAPTOR route planner running entirely in the browser.',
+          'Official GTFS feeds processed with Python and served in pieces: usable after about 90 KB.',
+          'Routes missing from the official data rebuilt with OpenStreetMap.',
+          'Shareable links and a mobile-friendly design.',
+          'Tested out on the street in real situations.',
+          'Built to try out Claude Fable 5.2.',
+        ],
+        learned: [],
+      },
+    },
+  },
+
+  // ───────────────────────────────────────────────────────────── 4. Guess Song
+  {
+    slug: 'guess-song',
+    kind: 'personal',
+    status: 'inProgress',
+    badges: ['inProgress', 'claudeOpus'], // 'claudeOpus' añade la etiqueta y el sello con el logo sobre la portada
+    icon: Headphones,
+    stack: ['TypeScript', 'React', 'Vite', 'Tailwind', 'Zustand', 'Spotify SDK', 'Deezer API', 'Claude'],
+    // portada provisional (título + reproductor decorativo); se puede sustituir por otra imagen
+    cover: '/projects/guess-song/cover.webp',
+    galleryVariant: 'mixed',
+    gallery: [
+      { src: '/projects/guess-song/1.webp', alt: { es: 'Partida Classic con la primera pista de 0,5 s y la caja de respuesta', en: 'Classic game with the first 0.5 s hint and the answer box' } },
+      { src: '/projects/guess-song/2.webp', alt: { es: 'Canción revelada tras acertar, con los puntos obtenidos', en: 'Song revealed after a correct guess, with the points earned' } },
+      { src: '/projects/guess-song/3.webp', alt: { es: 'Resumen de fin de partida con la puntuación y el récord', en: 'End-of-game summary with the score and the new record' } },
+      { src: '/projects/guess-song/4.webp', alt: { es: 'Pasapalabra: el rosco de la A a la Z al acabarse el tiempo', en: 'Pasapalabra: the A–Z rosco when time runs out' } },
+    ],
+    links: {
+      repos: [{ label: 'repo', url: 'https://github.com/joseagim/spotify-guess-song' }],
+      demo: null, // no está desplegado: la integración con Spotify solo puede usarse en local
+      apk: null,
+    },
+    content: {
+      es: {
+        title: 'Guess Song',
+        context: 'Proyecto personal · título provisional',
+        team: 'Individual, desarrollado con Claude Opus 5.5',
+        tagline:
+          'Juego web para adivinar canciones a partir de fragmentos de audio muy cortos, con tus propias playlists de Spotify o con música de Deezer. En desarrollo.',
+        summary: [
+          'Cuando escucho música me gusta oír los primeros segundos de una canción y adivinarla. Se me daba bien y rápido, y cuando quedaba con amigos acabábamos jugando a eso, así que siempre quise hacer un juego así. Guess Song lo convierte en una web: suena un fragmento diminuto, desde 0,5 segundos, y hay que acertar qué canción es.',
+          'Puedes jugar con tus propias playlists de Spotify o con cualquier artista, playlist, álbum o lista de éxitos de Deezer. Es un proyecto personal en desarrollo que estoy haciendo con Claude Opus 5.5. La interfaz es provisional y cambiará, y el nombre también.',
+        ],
+        summaryNote:
+          'Solo funciona en local: la política de desarrolladores de Spotify no permite juegos sobre su plataforma, así que no está desplegado y no hay demo.',
+        contribution: [
+          'La idea fue mía. La especificación completa, con los modos, las reglas, los motores de audio y las decisiones, la fuimos definiendo juntos antes de programar, y después Claude Opus 5.5 implementó el proyecto por hitos.',
+        ],
+        contributionList: [
+          'La idea, que sale de jugar a adivinar canciones con amigos.',
+          'La especificación y las decisiones de diseño, que voy ajustando con mi feedback.',
+          'Decidir qué se construye en cada hito.',
+          'Las pruebas manuales del audio y de la conexión con Spotify, que la IA no puede hacer.',
+        ],
+        blocks: [
+          {
+            type: 'featureGroups',
+            title: 'Modos de juego',
+            groups: [
+              {
+                name: 'Classic',
+                items: [
+                  { title: 'Partidas de 5, 10 o infinitas', text: 'Empiezas con un fragmento de 0,5 s y vas desbloqueando pistas más largas.' },
+                  { title: 'Muerte súbita', text: 'Opcional: la partida acaba en el primer fallo.' },
+                ],
+              },
+              {
+                name: 'Pasapalabra',
+                items: [
+                  { title: 'Un rosco de la A a la Z', text: 'Una canción por letra, cuyo título empieza por ella, contra el reloj.' },
+                  { title: 'Pasapalabra', text: 'Puedes dejar una letra para la siguiente vuelta.' },
+                ],
+              },
+              {
+                name: 'Diaria',
+                items: [
+                  { title: 'Una canción por categoría', text: 'Cada día hay una nueva en Top hits, Pop, Rap, Rock y más.' },
+                  { title: 'Resultado para compartir', text: 'Con estadísticas y rachas por categoría.' },
+                ],
+              },
+            ],
+          },
+          {
+            type: 'text',
+            title: 'Cómo funciona',
+            paragraphs: [
+              'Cada fragmento lo reproduce un motor de audio, y el juego solo habla con una interfaz común, así que los motores son intercambiables. Hay dos: el de Spotify usa su reproductor web y suena la canción real, con su verdadera intro, y el de Deezer usa la previsualización de 30 segundos, de la que corta fragmentos exactos al instante.',
+              'En modo Automático, que es el que viene por defecto, los fragmentos que empiezan desde el principio usan Spotify, para oír la intro de verdad, y los aleatorios usan Deezer, que es exacto y casi instantáneo. Si una canción no está en un motor, se usa el otro, buscándola por su código ISRC o por título y artista.',
+              'Para que no haya esperas, el juego va preparando las siguientes canciones mientras juegas. Deezer puede precargar varias a la vez, pero el reproductor de Spotify solo carga una, así que la siguiente se carga entre ronda y ronda.',
+            ],
+          },
+          {
+            type: 'phases',
+            title: 'Cómo se juega',
+            items: [
+              { title: 'Elige las canciones', text: 'Importa tus playlists de Spotify o busca un artista, álbum, playlist o lista de éxitos de Deezer.' },
+              { title: 'Escucha el fragmento', text: 'Empieza con 0,5 segundos. Si fallas o saltas, se desbloquea una pista más larga. Las cinco pistas por defecto son 0,5, 1, 2, 3 y 5 s.' },
+              { title: 'Adivina', text: 'Escribe y elige entre las sugerencias del catálogo completo: verde si aciertas, amarillo si es otra versión y rojo si fallas.' },
+              { title: 'Suma puntos', text: 'Cuantas menos pistas necesites, más puntos: de 100 a 20 con la escalera por defecto.' },
+            ],
+          },
+          {
+            type: 'architecture',
+            diagram: 'guesssong',
+            title: 'Arquitectura',
+            caption:
+              'No hay servidor: el navegador habla con Spotify, que inicia sesión con PKCE, y con Deezer a través del proxy del servidor de desarrollo. El juego solo conoce la interfaz AudioEngine.',
+          },
+          {
+            type: 'note',
+            text: 'El motor de Spotify necesita una cuenta Premium y un navegador de escritorio. Con el motor de Deezer no hace falta iniciar sesión.',
+          },
+        ],
+        highlights: [
+          'Dos motores de audio intercambiables detrás de una misma interfaz, con modo Automático.',
+          'Cinco pistas por defecto (0,5, 1, 2, 3 y 5 s) con fragmentos exactos: Deezer con Web Audio, y Spotify con la intro real y precarga para evitar esperas.',
+          'Respuestas correctas, parciales (otra versión: remix, directo…) o incorrectas, gracias a la normalización de títulos y artistas.',
+          'Importación de playlists de Spotify con inicio de sesión PKCE en el navegador, búsqueda en Deezer e importación de CSV, con las listas guardadas en IndexedDB.',
+          'Récords por lista y modo, y estadísticas y rachas en la canción diaria.',
+          'Disponible en español e inglés, con pruebas unitarias de la lógica del juego.',
+          'Desarrollado por hitos, con especificación previa y una revisión independiente en cada uno.',
+        ],
+        learned: [],
+      },
+      en: {
+        title: 'Guess Song',
+        context: 'Personal project · working title',
+        team: 'Solo project, built with Claude Opus 5.5',
+        tagline:
+          'Web game to guess songs from tiny audio fragments, using your own Spotify playlists or music from Deezer. Work in progress.',
+        summary: [
+          'When I listen to music I like to hear the first few seconds of a song and guess it. I was good and fast at it, and whenever I met up with friends we ended up playing exactly that, so I always wanted to build a game like this. Guess Song turns it into a website: a tiny fragment plays, from 0.5 seconds, and you have to work out which song it is.',
+          'You can play with your own Spotify playlists or with any artist, playlist, album or chart from Deezer. It’s a personal project in progress, which I’m building with Claude Opus 5.5. The interface is a placeholder and will change, and so will the name.',
+        ],
+        summaryNote:
+          'It only runs locally: Spotify’s developer policy doesn’t allow games built on its platform, so it isn’t deployed and there is no demo.',
+        contribution: [
+          'The idea was mine. We defined the full specification, with the modes, rules, audio engines and decisions, together before writing any code, and then Claude Opus 5.5 implemented the project milestone by milestone.',
+        ],
+        contributionList: [
+          'The idea, which comes from playing guess-the-song with friends.',
+          'The specification and design decisions, which I keep refining with my feedback.',
+          'Deciding what gets built in each milestone.',
+          'Manual testing of the audio and the Spotify connection, which the AI can’t do.',
+        ],
+        blocks: [
+          {
+            type: 'featureGroups',
+            title: 'Game modes',
+            groups: [
+              {
+                name: 'Classic',
+                items: [
+                  { title: '5, 10 or endless songs', text: 'You start with a 0.5 s fragment and unlock longer hints as you go.' },
+                  { title: 'Sudden death', text: 'Optional: the game ends at the first miss.' },
+                ],
+              },
+              {
+                name: 'Pasapalabra',
+                items: [
+                  { title: 'An A–Z rosco', text: 'One song per letter, whose title starts with it, against the clock.' },
+                  { title: 'Pasapalabra', text: 'You can leave a letter for the next lap.' },
+                ],
+              },
+              {
+                name: 'Daily',
+                items: [
+                  { title: 'One song per category', text: 'A new one every day in Top hits, Pop, Rap, Rock and more.' },
+                  { title: 'Shareable result', text: 'With stats and streaks per category.' },
+                ],
+              },
+            ],
+          },
+          {
+            type: 'text',
+            title: 'How it works',
+            paragraphs: [
+              'Every fragment is played by an audio engine, and the game only talks to a common interface, so the engines are interchangeable. There are two: the Spotify one uses its web player and plays the real song with its true intro, while the Deezer one uses the 30-second preview, from which it cuts exact fragments instantly.',
+              'In Automatic mode, the default, fragments that start from the beginning use Spotify, to hear the real intro, and random ones use Deezer, which is exact and nearly instant. If a song isn’t available on one engine, the other is used, finding it by its ISRC code or by title and artist.',
+              'To avoid waiting, the game prepares the next songs while you play. Deezer can preload several at once, but Spotify’s player only loads one, so the next song is loaded between rounds.',
+            ],
+          },
+          {
+            type: 'phases',
+            title: 'How to play',
+            items: [
+              { title: 'Pick the songs', text: 'Import your Spotify playlists or search for a Deezer artist, album, playlist or chart.' },
+              { title: 'Listen to the fragment', text: 'It starts at 0.5 seconds. If you miss or skip, a longer hint unlocks. The five default hints are 0.5, 1, 2, 3 and 5 s.' },
+              { title: 'Guess', text: 'Type and choose from the full-catalogue suggestions: green if you’re right, yellow if it’s another version and red if you miss.' },
+              { title: 'Score points', text: 'The fewer hints you need, the more points: from 100 down to 20 with the default ladder.' },
+            ],
+          },
+          {
+            type: 'architecture',
+            diagram: 'guesssong',
+            title: 'Architecture',
+            caption:
+              'There is no server: the browser talks to Spotify, signing in with PKCE, and to Deezer through the development server’s proxy. The game only knows the AudioEngine interface.',
+          },
+          {
+            type: 'note',
+            text: 'The Spotify engine needs a Premium account and a desktop browser. The Deezer engine needs no login.',
+          },
+        ],
+        highlights: [
+          'Two interchangeable audio engines behind a single interface, with an Automatic mode.',
+          'Five default hints (0.5, 1, 2, 3 and 5 s) with exact fragments: Deezer with Web Audio, and Spotify with the real intro and preloading to avoid waiting.',
+          'Correct, partial (another version: remix, live…) or wrong answers, thanks to title and artist normalisation.',
+          'Spotify playlist import with PKCE sign-in in the browser, Deezer search and CSV import, with lists stored in IndexedDB.',
+          'Records per list and mode, plus stats and streaks in the daily song.',
+          'Available in Spanish and English, with unit tests for the game logic.',
+          'Built milestone by milestone, with a prior specification and an independent review at each one.',
+        ],
+        learned: [],
+      },
+    },
+  },
+
+  // ───────────────────────────────────────────────────────────── 5. SmartCook
   {
     slug: 'smartcook',
     kind: 'academic',
@@ -534,7 +949,7 @@ export const projects = [
     },
   },
 
-  // ───────────────────────────────────────────────────────────── 4. Band Souls
+  // ───────────────────────────────────────────────────────────── 6. Band Souls
   {
     slug: 'band-souls',
     kind: 'academic',

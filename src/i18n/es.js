@@ -77,6 +77,8 @@ const es = {
   badges: {
     inProgress: 'En curso',
     deployed: 'Desplegado',
+    claude: 'Hecho con Claude Fable 5.2',
+    claudeOpus: 'Hecho con Claude Opus 5.5',
     award: 'Ganador Premio al Talento UCM FDI',
     completed: 'Finalizado',
   },

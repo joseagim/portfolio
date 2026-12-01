@@ -10,6 +10,7 @@ const GAP = 16 // px, igual que gap-4
 // variant="wide"  → capturas de escritorio (proporción 3:2)
 // variant="phone" → capturas de móvil (verticales): alto fijo y ancho natural
 // variant="game"  → capturas de videojuego (proporción 16:9)
+// variant="mixed" → escritorio y móvil mezcladas: mismo alto, cada una con su proporción
 export default function Gallery({ images, projectTitle, variant = 'wide' }) {
   const { t, pick } = useLanguage()
   const trackRef = useRef(null)
@@ -75,6 +76,8 @@ export default function Gallery({ images, projectTitle, variant = 'wide' }) {
 
   const several = images.length > 1
   const phone = variant === 'phone'
+  const mixed = variant === 'mixed'
+  const natural = phone || mixed // ancho según la propia imagen
   const arrow =
     'absolute top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-navy-200 bg-white/95 text-ink shadow-lift transition-opacity duration-200 hover:bg-white sm:flex dark:border-navy-700 dark:bg-navy-900/95 dark:text-white dark:hover:bg-navy-900'
 
@@ -85,7 +88,7 @@ export default function Gallery({ images, projectTitle, variant = 'wide' }) {
           ref={trackRef}
           onScroll={update}
           className={`relative flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-1 [scrollbar-width:none] motion-reduce:scroll-auto [&::-webkit-scrollbar]:hidden ${
-            phone ? '[&>li:first-child]:ml-auto [&>li:last-child]:mr-auto' : ''
+            natural ? '[&>li:first-child]:ml-auto [&>li:last-child]:mr-auto' : ''
           }`}
         >
           {images.map((img, i) => {
@@ -94,7 +97,7 @@ export default function Gallery({ images, projectTitle, variant = 'wide' }) {
               <li
                 key={img.src}
                 className={`shrink-0 snap-start ${
-                  phone ? '' : several ? 'w-[78%] sm:w-[46%] lg:w-[34%]' : 'w-full max-w-3xl'
+                  natural ? '' : several ? 'w-[78%] sm:w-[46%] lg:w-[34%]' : 'w-full max-w-3xl'
                 }`}
               >
                 <button
@@ -102,7 +105,7 @@ export default function Gallery({ images, projectTitle, variant = 'wide' }) {
                   onClick={() => setOpenIndex(i)}
                   aria-label={`${t('project.openImage', { n: i + 1 })}: ${alt}`}
                   className={`group relative block overflow-hidden rounded-xl border border-navy-100 bg-navy-50 dark:border-navy-800 dark:bg-navy-850 ${
-                    phone ? '' : 'w-full'
+                    natural ? '' : 'w-full'
                   }`}
                 >
                   <img
@@ -113,7 +116,9 @@ export default function Gallery({ images, projectTitle, variant = 'wide' }) {
                     className={
                       phone
                         ? 'block h-[22rem] w-auto sm:h-[27rem]'
-                        : `${variant === 'game' ? 'aspect-[16/9]' : 'aspect-[3/2]'} w-full object-cover`
+                        : mixed
+                          ? 'block h-36 w-auto sm:h-60'
+                          : `${variant === 'game' ? 'aspect-[16/9]' : 'aspect-[3/2]'} w-full object-cover`
                     }
                   />
                   <span className="absolute inset-0 flex items-center justify-center bg-navy-950/0 text-white opacity-0 transition-all duration-200 group-hover:bg-navy-950/30 group-hover:opacity-100">
